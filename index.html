@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>YaadRakh</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322242C'/%3E%3Cpath d='M16 26l16-8 16 8v18l-16 8-16-8z' fill='%23FFA966'/%3E%3Cpath d='M16 26l16 8 16-8-16-8z' fill='%23FFE68A'/%3E%3Cpath d='M32 11c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z' fill='%23B6C0FA'/%3E%3Ccircle cx='32' cy='20' r='3' fill='%2322242C'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --surface: #FFFFFF;
+    --surface-soft: #ECEAE3;
+    --text: #1B1D24;
+    --text-muted: #666A78;
+    --border: rgba(27, 29, 36, 0.08);
+    --dock: #1D1F26;
+    --tone-charcoal: #22242C;
+    --tone-periwinkle: #B6C0FA;
+    --tone-peach: #FFA966;
+    --tone-butter: #FFE68A;
+    --shadow: 0 10px 28px rgba(27, 29, 36, 0.07);
+    --spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-theme="dark"] {
+    --bg: #121318;
+    --surface: #1C1E26;
+    --surface-soft: #262934;
+    --text: #F2F3F7;
+    --text-muted: #9A9FB0;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    min-height: 100%;
+    transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+    overscroll-behavior-y: contain;
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom));
+  }
+
+  /* Header & Hero */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--tone-charcoal);
+    display: grid;
+    place-items: center;
+  }
+  .brand-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .offline-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .offline-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35B67A;
+  }
+
+  .hero {
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    transition: background-color 0.28s var(--ease);
+  }
+  .hero-copy h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .hero-copy p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  .hero-art {
+    flex-shrink: 0;
+    width: 88px;
+    height: 82px;
+    animation: heroFloat 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    transition: background-color 0.28s var(--ease), transform 0.16s var(--spring);
+  }
+  .stat-tile:active { transform: scale(0.97); }
+  .stat-val {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Search & Filter Pills */
+  .search-box {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 46px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    padding: 0 40px 0 42px;
+    outline: none;
+    box-shadow: var(--shadow);
+    transition: background-color 0.28s var(--ease), border-color 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--tone-peach);
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    display: none;
+    place-items: center;
+  }
+  .search-clear.visible { display: grid; }
+
+  .pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.14s var(--spring), background-color 0.2s, color 0.2s;
+  }
+  .pill:active { transform: scale(0.95); }
+  .pill.active {
+    background: var(--tone-charcoal);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  /* Item Cards */
+  .cards-list {
+    display: grid;
+    gap: 12px;
+  }
+  .item-card {
+    border-radius: 26px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+    position: relative;
+    box-shadow: var(--shadow);
+    will-change: transform, opacity;
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    animation: cardIn 0.42s var(--spring) forwards;
+    transition: transform 0.16s var(--spring);
+  }
+  .item-card:active { transform: scale(0.975); }
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .tone-0 { background: var(--tone-charcoal); color: #FFFFFF; }
+  .tone-0 .card-muted { color: rgba(255, 255, 255, 0.72); }
+  .tone-0 .loc-chip { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+  .tone-0 .pin-btn { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+
+  .tone-1 { background: var(--tone-periwinkle); color: #191C26; }
+  .tone-2 { background: var(--tone-peach); color: #1F1812; }
+  .tone-3 { background: var(--tone-butter); color: #1F1C10; }
+  .tone-1 .card-muted, .tone-2 .card-muted, .tone-3 .card-muted { color: rgba(25, 28, 38, 0.72); }
+  .tone-1 .loc-chip, .tone-2 .loc-chip, .tone-3 .loc-chip { background: rgba(255, 255, 255, 0.56); color: #191C26; }
+  .tone-1 .pin-btn, .tone-2 .pin-btn, .tone-3 .pin-btn { background: rgba(255, 255, 255, 0.5); color: #191C26; }
+
+  .card-thumb {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.1);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.22);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .tone-0 .card-icon { background: rgba(255, 255, 255, 0.12); }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  .card-cat {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .loc-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .loc-chip {
+    font-size: 12px;
+    font-weight: 650;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .card-note {
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pin-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.16s var(--spring);
+  }
+  .pin-btn:active { transform: scale(0.86); }
+  .pin-btn.pinned svg {
+    fill: #E04F3E;
+    stroke: #E04F3E;
+  }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    box-shadow: var(--shadow);
+  }
+  .empty-state h3 { color: var(--text); font-size: 16px; margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; }
+
+  /* Tabs */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    transition: background-color 0.28s var(--ease);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .seg-toggle {
+    display: inline-flex;
+    background: var(--surface-soft);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--tone-charcoal);
+    color: #FFFFFF;
+  }
+
+  .bar-row {
+    margin-bottom: 12px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 6px;
+  }
+  .bar-track {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.55s var(--spring);
+  }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .setting-row:first-child { padding-top: 0; }
+  .setting-title { font-size: 14px; font-weight: 700; }
+  .setting-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .switch {
+    width: 50px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--tone-charcoal);
+    transition: transform 0.26s var(--spring);
+  }
+  .switch.on { background: var(--tone-peach); }
+  .switch.on::after { transform: translateX(20px); }
+
+  .btn-action {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface-soft);
+    color: var(--text);
+    transition: transform 0.14s var(--spring);
+  }
+  .btn-action:active { transform: scale(0.95); }
+  .btn-danger { background: rgba(224, 79, 62, 0.14); color: #E04F3E; }
+
+  /* Floating Pill Dock */
+  .dock-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(440px, calc(100% - 24px));
+    z-index: 30;
+  }
+  .dock {
+    background: var(--dock);
+    border-radius: 999px;
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  }
+  .dock-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.56);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 6px 0;
+    transition: color 0.2s, transform 0.14s var(--spring);
+  }
+  .dock-btn:active { transform: scale(0.9); }
+  .dock-btn.active { color: #FFFFFF; }
+  .dock-add {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--tone-peach);
+    color: #1B1D24;
+    border: none;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255, 169, 102, 0.35);
+    transition: transform 0.16s var(--spring);
+  }
+  .dock-add:active { transform: scale(0.88); }
+
+  /* Bottom Sheet Modal */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 18, 0.55);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sheet {
+    width: min(520px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 30px 30px 0 0;
+    padding: 12px 18px max(24px, env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition: transform 0.36s var(--spring);
+    will-change: transform;
+  }
+  .sheet-backdrop.open .sheet { transform: translateY(0); }
+  .sheet-handle {
+    width: 42px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    margin: 0 auto 14px;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 { font-size: 18px; font-weight: 800; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .input, .select, .textarea {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    padding: 11px 12px;
+    outline: none;
+    font-family: inherit;
+  }
+  .textarea { resize: vertical; min-height: 68px; }
+  .loc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .photo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .photo-preview {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .photo-preview.visible { display: block; }
+
+  .sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    flex: 1;
+    border: none;
+    border-radius: 16px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--tone-charcoal);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.14s var(--spring);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  [data-theme="dark"] .btn-primary { background: var(--tone-peach); color: #1B1D24; }
+
+  /* Undo Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 24px);
+    background: var(--tone-charcoal);
+    color: #FFFFFF;
+    padding: 11px 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: transform 0.3s var(--spring), opacity 0.24s var(--ease);
+  }
+  .toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+  .toast button {
+    border: none;
+    background: var(--tone-butter);
+    color: #1B1D24;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 9l8-4 8 4v7l-8 4-8-4V9z" fill="#FFA966"/>
+          <path d="M12 2a4 4 0 0 0-4 4c0 3 4 7 4 7s4-4 4-7a4 4 0 0 0-4-4z" fill="#B6C0FA"/>
+          <circle cx="12" cy="6" r="1.4" fill="#22242C"/>
+        </svg>
+      </div>
+      <span class="brand-title">YaadRakh</span>
+    </div>
+    <div class="offline-badge"><span class="offline-dot"></span>Offline Ready</div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Find anything,<br>instantly.</h1>
+        <p>Every drawer, shelf &amp; spot remembered locally.</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 110 100" fill="none">
+        <ellipse cx="55" cy="90" rx="34" ry="6" fill="rgba(27,29,36,0.08)"/>
+        <path d="M22 44l33-16 33 16v30L55 90 22 74V44z" fill="#FFA966"/>
+        <path d="M22 44l33 16 33-16-33-16-33 16z" fill="#FFE68A"/>
+        <path d="M55 60v30l33-16V44L55 60z" fill="#E58D4C"/>
+        <path d="M55 10c-10 0-18 8-18 18 0 13 18 29 18 29s18-16 18-29c0-10-8-18-18-18z" fill="#B6C0FA"/>
+        <circle cx="55" cy="28" r="6.5" fill="#22242C"/>
+      </svg>
+    </section>
+
+    <div class="stats-row">
+      <div class="stat-tile">
+        <div class="stat-val" id="statItems">0</div>
+        <div class="stat-lbl">Saved Items</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-val" id="statRooms">0</div>
+        <div class="stat-lbl">Rooms</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input id="searchInput" class="search-input" type="search" placeholder="Search item, room, place, spot, note...">
+      <button id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
+    </div>
+
+    <div class="pills" id="categoryPills"></div>
+    <div class="cards-list" id="homeList"></div>
+  </main>
+
+  <!-- OVERVIEW VIEW -->
+  <section id="view-overview" class="view">
+    <div class="section-card">
+      <div class="section-head">
+        <h2>Distribution</h2>
+        <div class="seg-toggle">
+          <button class="seg-btn active" data-chart="rooms">Rooms</button>
+          <button class="seg-btn" data-chart="categories">Categories</button>
+        </div>
+      </div>
+      <div id="chartBars"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <h2>Pinned Essentials</h2>
+      </div>
+      <div class="cards-list" id="pinnedList"></div>
+    </div>
+  </section>
+
+  <!-- RECENT VIEW -->
+  <section id="view-recent" class="view">
+    <div class="section-card">
+      <div class="section-head">
+        <h2>Recently Added &amp; Updated</h2>
+      </div>
+      <div class="cards-list" id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS VIEW -->
+  <section id="view-settings" class="view">
+    <div class="section-card">
+      <div class="section-head"><h2>Preferences &amp; Backup</h2></div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Dark Theme</div>
+          <div class="setting-sub">Switch between warm paper &amp; dark mode</div>
+        </div>
+        <button id="themeSwitch" class="switch" aria-label="Toggle dark mode"></button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Export Backup</div>
+          <div class="setting-sub">Download .json file including photos</div>
+        </div>
+        <button id="exportBtn" class="btn-action">Export</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Import / Restore</div>
+          <div class="setting-sub">Restore items from a .json backup</div>
+        </div>
+        <label class="btn-action" style="cursor:pointer;">
+          Import<input id="importInput" type="file" accept="application/json,.json" hidden>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Reset Sample Data</div>
+          <div class="setting-sub">Replace current items with starter items</div>
+        </div>
+        <button id="resetBtn" class="btn-action btn-danger">Reset</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FLOATING PILL DOCK -->
+<nav class="dock-wrap" aria-label="Navigation">
+  <div class="dock">
+    <button class="dock-btn active" data-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      Home
+    </button>
+    <button class="dock-btn" data-tab="overview">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>
+      Overview
+    </button>
+    <button class="dock-add" id="addBtn" aria-label="Add item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="dock-btn" data-tab="recent">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Recent
+    </button>
+    <button class="dock-btn" data-tab="settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      Settings
+    </button>
+  </div>
+</nav>
+
+<!-- ADD / EDIT MODAL SHEET -->
+<div class="sheet-backdrop" id="sheetBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Add Item</h2>
+      <button type="button" class="btn-action" id="closeSheetBtn">Close</button>
+    </div>
+    <form id="itemForm">
+      <div class="field">
+        <label for="fName">Item Name *</label>
+        <input id="fName" class="input" required placeholder="e.g. Passport, USB-C Hub, Spare Key">
+      </div>
+      <div class="field">
+        <label for="fCategory">Category</label>
+        <select id="fCategory" class="select">
+          <option value="Electronics">Electronics</option>
+          <option value="Documents">Documents</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Clothes">Clothes</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Location (Room &rarr; Place &rarr; Spot)</label>
+        <div class="loc-grid">
+          <input id="fRoom" class="input" required placeholder="Room">
+          <input id="fPlace" class="input" required placeholder="Place">
+          <input id="fSpot" class="input" placeholder="Spot">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNote">Extra Note</label>
+        <textarea id="fNote" class="textarea" placeholder="Color, pouch, or helpful reminder..."></textarea>
+      </div>
+      <div class="field">
+        <label>Photo (auto-compressed JPEG)</label>
+        <div class="photo-row">
+          <img id="photoPreview" class="photo-preview" alt="Item photo preview">
+          <label class="btn-action" style="cursor:pointer;">
+            Choose Photo<input id="fPhoto" type="file" accept="image/*" hidden>
+          </label>
+          <button type="button" id="clearPhotoBtn" class="btn-action" style="display:none;">Clear</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" id="deleteBtn" class="btn-action btn-danger" style="display:none;">Delete</button>
+        <button type="submit" class="btn-primary">Save Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- UNDO TOAST -->
+<div class="toast" id="toast">
+  <span id="toastText">Item deleted</span>
+  <button id="undoBtn" type="button">Undo</button>
+</div>
+
+<script>
+(() => {
+  const DB_NAME = "yaadrakh_db";
+  const STORE = "items";
+  const CATEGORIES = ["All", "Pinned", "Electronics", "Documents", "Accessories", "Clothes", "Other"];
+  const CAT_ICONS = {
+    Electronics: "🔌",
+    Documents: "📄",
+    Accessories: "⌚",
+    Clothes: "🧥",
+    Other: "📦"
+  };
+  const BAR_COLORS = ["#22242C", "#FFA966", "#B6C0FA", "#FFE68A"];
+
+  const SAMPLE_ITEMS = [
+    { id: "s1", name: "Passport & Visa Folder", category: "Documents", room: "Bedroom", place: "Wardrobe", spot: "Top Locker", note: "Blue zip pouch inside safe box", pinned: true, photo: null, updatedAt: Date.now() - 3600e3 * 5 },
+    { id: "s2", name: "65W GaN Charger & Cable", category: "Electronics", room: "Study", place: "Desk", spot: "Left Drawer", note: "Braided 2m USB-C cable", pinned: true, photo: null, updatedAt: Date.now() - 3600e3 * 4 },
+    { id: "s3", name: "House Spare Keys", category: "Accessories", room: "Hallway", place: "Console Table", spot: "Ceramic Bowl", note: "Brass tag with red ring", pinned: true, photo: null, updatedAt: Date.now() - 3600e3 * 3 },
+    { id: "s4", name: "Winter Wool Overcoat", category: "Clothes", room: "Bedroom", place: "Closet", spot: "Right Hanger", note: "Inside breathable garment bag", pinned: false, photo: null, updatedAt: Date.now() - 3600e3 * 2 },
+    { id: "s5", name: "AA Batteries & Torch", category: "Other", room: "Kitchen", place: "Utility Cabinet", spot: "Middle Shelf", note: "Clear plastic organizer box", pinned: false, photo: null, updatedAt: Date.now() - 3600e3 }
+  ];
+
+  let db = null;
+  let items = [];
+  let activeTab = "home";
+  let activeCategory = "All";
+  let searchQuery = "";
+  let chartMode = "rooms";
+  let editingId = null;
+  let draftPhoto = null;
+  let lastDeleted = null;
+  let toastTimer = null;
+
+  // Theme init
+  const savedTheme = localStorage.getItem("yaadrakh_theme") || "light";
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#121318" : "#F6F5F1");
+    document.getElementById("themeSwitch").classList.toggle("on", t === "dark");
+    localStorage.setItem("yaadrakh_theme", t);
+  };
+  applyTheme(savedTheme);
+
+  // IndexedDB helpers
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains(STORE)) {
+          d.createObjectStore(STORE, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbGetAll() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbPut(item) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function dbDelete(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function dbClearAndSeed(list) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      const store = tx.objectStore(STORE);
+      store.clear();
+      list.forEach((it) => store.put(it));
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  // Image compression (max 400px, JPEG q 0.75)
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 400;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > max) {
+            h = Math.round((h * max) / w);
+            w = max;
+          } else if (h >= w && h > max) {
+            w = Math.round((w * max) / h);
+            h = max;
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.75));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+  function renderPills() {
+    const wrap = document.getElementById("categoryPills");
+    wrap.innerHTML = CATEGORIES.map((cat) =>
+      `<button class="pill ${activeCategory === cat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+    ).join("");
+    wrap.querySelectorAll(".pill").forEach((btn) => {
+      btn.onclick = () => {
+        activeCategory = btn.dataset.cat;
+        renderPills();
+        renderHome();
+      };
+    });
+  }
+
+  function cardHTML(item, idx) {
+    const tone = idx % 4;
+    const locChips = [item.room, item.place, item.spot].filter(Boolean).map((v) => `<span class="loc-chip">${esc(v)}</span>`).join("");
+    const media = item.photo
+      ? `<img class="card-thumb" src="${item.photo}" alt="">`
+      : `<div class="card-icon">${CAT_ICONS[item.category] || "📦"}</div>`;
+
+    return `
+      <article class="item-card tone-${tone}" data-id="${item.id}" style="animation-delay:${Math.min(idx * 40, 280)}ms">
+        ${media}
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(item.name)}</div>
+              <div class="card-cat card-muted">${esc(item.category)}</div>
+            </div>
+            <button class="pin-btn ${item.pinned ? "pinned" : ""}" data-pin="${item.id}" aria-label="Pin item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5M9 3h6l1 7 3 3v2H5v-2l3-3 1-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="loc-path">${locChips}</div>
+          ${item.note ? `<div class="card-note card-muted">${esc(item.note)}</div>` : ""}
+        </div>
+      </article>
+    `;
+  }
+
+  function bindCardEvents(container) {
+    container.querySelectorAll("[data-pin]").forEach((btn) => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const it = items.find((x) => x.id === btn.dataset.pin);
+        if (!it) return;
+        it.pinned = !it.pinned;
+        it.updatedAt = Date.now();
+        await dbPut(it);
+        renderAll();
+      };
+    });
+    container.querySelectorAll(".item-card").forEach((card) => {
+      card.onclick = () => openSheet(card.dataset.id);
+    });
+  }
+
+  function renderStats() {
+    document.getElementById("statItems").textContent = items.length;
+    const rooms = new Set(items.map((i) => (i.room || "").trim().toLowerCase()).filter(Boolean));
+    document.getElementById("statRooms").textContent = rooms.size;
+  }
+
+  function renderHome() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = items
+      .filter((it) => {
+        if (activeCategory === "Pinned" && !it.pinned) return false;
+        if (activeCategory !== "All" && activeCategory !== "Pinned" && it.category !== activeCategory) return false;
+        if (!q) return true;
+        return [it.name, it.room, it.place, it.spot, it.category, it.note].some((v) =>
+          (v || "").toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt);
+
+    const list = document.getElementById("homeList");
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty-state"><h3>No items found</h3><p>Tap + below to save where something is kept.</p></div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(cardHTML).join("");
+    bindCardEvents(list);
+  }
+
+  function renderOverview() {
+    const counts = {};
+    items.forEach((it) => {
+      const key = chartMode === "rooms" ? (it.room || "Unassigned") : (it.category || "Other");
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const maxVal = Math.max(1, ...entries.map((e) => e[1]));
+    const chartEl = document.getElementById("chartBars");
+
+    if (!entries.length) {
+      chartEl.innerHTML = `<div class="card-muted" style="font-size:13px;">Add items to see breakdown.</div>`;
+    } else {
+      chartEl.innerHTML = entries.map(([label, val], idx) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${esc(label)}</span><span>${val}</span></div>
+          <div class="bar-track">
+            <div class="bar-fill" data-scale="${(val / maxVal).toFixed(3)}" style="background:${BAR_COLORS[idx % BAR_COLORS.length]}"></div>
+          </div>
+        </div>
+      `).join("");
+      requestAnimationFrame(() => {
+        chartEl.querySelectorAll(".bar-fill").forEach((el) => {
+          el.style.transform = `scaleX(${el.dataset.scale})`;
+        });
+      });
+    }
+
+    const pinned = items.filter((i) => i.pinned).sort((a, b) => b.updatedAt - a.updatedAt);
+    const pinnedEl = document.getElementById("pinnedList");
+    if (!pinned.length) {
+      pinnedEl.innerHTML = `<div class="empty-state"><h3>No pinned essentials</h3><p>Tap the pin icon on any card to keep it handy.</p></div>`;
+    } else {
+      pinnedEl.innerHTML = pinned.map(cardHTML).join("");
+      bindCardEvents(pinnedEl);
+    }
+  }
+
+  function renderRecent() {
+    const sorted = [...items].sort((a, b) => b.updatedAt - a.updatedAt);
+    const list = document.getElementById("recentList");
+    if (!sorted.length) {
+      list.innerHTML = `<div class="empty-state"><h3>Nothing yet</h3><p>Added and updated items appear here.</p></div>`;
+      return;
+    }
+    list.innerHTML = sorted.map(cardHTML).join("");
+    bindCardEvents(list);
+  }
+
+  function renderAll() {
+    renderStats();
+    renderHome();
+    if (activeTab === "overview") renderOverview();
+    if (activeTab === "recent") renderRecent();
+  }
+
+  // Navigation
+  document.querySelectorAll(".dock-btn[data-tab]").forEach((btn) => {
+    btn.onclick = () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(`view-${activeTab}`).classList.add("active");
+      if (activeTab === "overview") renderOverview();
+      if (activeTab === "recent") renderRecent();
+    };
+  });
+
+  // Search
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  searchInput.oninput = () => {
+    searchQuery = searchInput.value;
+    searchClear.classList.toggle("visible", searchQuery.length > 0);
+    renderHome();
+  };
+  searchClear.onclick = () => {
+    searchQuery = "";
+    searchInput.value = "";
+    searchClear.classList.remove("visible");
+    renderHome();
+  };
+
+  // Chart toggle
+  document.querySelectorAll(".seg-btn").forEach((btn) => {
+    btn.onclick = () => {
+      chartMode = btn.dataset.chart;
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderOverview();
+    };
+  });
+
+  // Bottom sheet
+  const backdrop = document.getElementById("sheetBackdrop");
+  const fName = document.getElementById("fName");
+  const fCategory = document.getElementById("fCategory");
+  const fRoom = document.getElementById("fRoom");
+  const fPlace = document.getElementById("fPlace");
+  const fSpot = document.getElementById("fSpot");
+  const fNote = document.getElementById("fNote");
+  const fPhoto = document.getElementById("fPhoto");
+  const photoPreview = document.getElementById("photoPreview");
+  const clearPhotoBtn = document.getElementById("clearPhotoBtn");
+  const deleteBtn = document.getElementById("deleteBtn");
+
+  function setPhotoUI(dataUrl) {
+    draftPhoto = dataUrl || null;
+    if (draftPhoto) {
+      photoPreview.src = draftPhoto;
+      photoPreview.classList.add("visible");
+      clearPhotoBtn.style.display = "inline-block";
+    } else {
+      photoPreview.removeAttribute("src");
+      photoPreview.classList.remove("visible");
+      clearPhotoBtn.style.display = "none";
+    }
+  }
+
+  function openSheet(id = null) {
+    editingId = id;
+    const item = id ? items.find((i) => i.id === id) : null;
+    document.getElementById("sheetTitle").textContent = item ? "Edit Item" : "Add Item";
+    fName.value = item ? item.name : "";
+    fCategory.value = item ? item.category : "Electronics";
+    fRoom.value = item ? item.room : "";
+    fPlace.value = item ? item.place : "";
+    fSpot.value = item ? item.spot : "";
+    fNote.value = item ? item.note : "";
+    setPhotoUI(item ? item.photo : null);
+    deleteBtn.style.display = item ? "inline-block" : "none";
+    backdrop.classList.add("open");
+    setTimeout(() => fName.focus(), 120);
+  }
+
+  function closeSheet() {
+    backdrop.classList.remove("open");
+    editingId = null;
+  }
+
+  document.getElementById("addBtn").onclick = () => openSheet(null);
+  document.getElementById("closeSheetBtn").onclick = closeSheet;
+  backdrop.onclick = (e) => { if (e.target === backdrop) closeSheet(); };
+
+  fPhoto.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const compressed = await compressImage(file);
+    setPhotoUI(compressed);
+    fPhoto.value = "";
+  };
+  clearPhotoBtn.onclick = () => setPhotoUI(null);
+
+  document.getElementById("itemForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const existing = editingId ? items.find((i) => i.id === editingId) : null;
+    const item = {
+      id: existing ? existing.id : `yr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      name: fName.value.trim(),
+      category: fCategory.value,
+      room: fRoom.value.trim(),
+      place: fPlace.value.trim(),
+      spot: fSpot.value.trim(),
+      note: fNote.value.trim(),
+      pinned: existing ? existing.pinned : false,
+      photo: draftPhoto,
+      updatedAt: Date.now()
+    };
+    await dbPut(item);
+    items = await dbGetAll();
+    closeSheet();
+    renderAll();
+  };
+
+  // Delete + Undo Toast
+  const toast = document.getElementById("toast");
+  function showToast(msg) {
+    document.getElementById("toastText").textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 4500);
+  }
+
+  deleteBtn.onclick = async () => {
+    if (!editingId) return;
+    const idx = items.findIndex((i) => i.id === editingId);
+    if (idx === -1) return;
+    lastDeleted = items[idx];
+    await dbDelete(lastDeleted.id);
+    items = await dbGetAll();
+    closeSheet();
+    renderAll();
+    showToast(`Deleted "${lastDeleted.name}"`);
+  };
+
+  document.getElementById("undoBtn").onclick = async () => {
+    if (!lastDeleted) return;
+    await dbPut(lastDeleted);
+    lastDeleted = null;
+    toast.classList.remove("show");
+    items = await dbGetAll();
+    renderAll();
+  };
+
+  // Settings
+  document.getElementById("themeSwitch").onclick = () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  };
+
+  document.getElementById("exportBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify({ app: "YaadRakh", exportedAt: new Date().toISOString(), items }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `yaadrakh-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  document.getElementById("importInput").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const incoming = Array.isArray(parsed) ? parsed : parsed.items;
+      if (!Array.isArray(incoming)) throw new Error("Invalid backup");
+      await dbClearAndSeed(incoming);
+      items = await dbGetAll();
+      renderAll();
+      showToast(`Restored ${items.length} items`);
+    } catch {
+      showToast("Invalid backup file");
+    }
+    e.target.value = "";
+  };
+
+  document.getElementById("resetBtn").onclick = async () => {
+    await dbClearAndSeed(SAMPLE_ITEMS);
+    items = await dbGetAll();
+    renderAll();
+    showToast("Sample data restored");
+  };
+
+  // Boot
+  (async () => {
+    db = await openDB();
+    items = await dbGetAll();
+    if (!items.length && !localStorage.getItem("yaadrakh_seeded")) {
+      await dbClearAndSeed(SAMPLE_ITEMS);
+      localStorage.setItem("yaadrakh_seeded", "1");
+      items = await dbGetAll();
+    }
+    renderPills();
+    renderAll();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  })();
+})();
+</script>
+</body>
+</html>
